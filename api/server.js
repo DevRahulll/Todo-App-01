@@ -4,9 +4,9 @@ import connToDB from "./src/config/db.js";
 
 const PORT = process.env.PORT || 3001;
 
-function init() {
+async function init() {
   try {
-    connToDB(process.env.MONGO_URI);
+    await connToDB(process.env.MONGO_URI);
 
     app.listen(PORT, () => {
       console.log(
