@@ -1,6 +1,7 @@
 import express from "express";
 import morgan from "morgan";
 import cookieParser from "cookie-parser";
+import cors from "cors"
 
 import router from "./routes/user.routes.js";
 import todosRouter from "./routes/todos.routes.js";
@@ -11,6 +12,10 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(morgan("dev"));
+app.use(cors({
+  origin:"http://localhost:5173",
+  credentials:true,
+}));
 
 app.get("/health", (req, res) => {
   res.status(200).json("All OK");
