@@ -3,14 +3,16 @@ import { useThemeStore } from '../store/useThemeStore';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
 import { api } from '../lib/axios';
+import { useAuthStore } from '../store/useAuthStore';
 
 const Signin = () => {
   const[formData,setFormData]=useState({
     email:"",
     password:""
   })
-  const[loading,setLoading]=useState(false);
+
   const {theme}=useThemeStore();
+  const{login,loading}=useAuthStore();
   const navigate=useNavigate();
 
   const handleChange=(e)=>{
@@ -21,24 +23,21 @@ const Signin = () => {
       [name]:value
     }))
   }
-console.log("data : ",formData)
 
   const handleSubmit=async(e)=>{
     e.preventDefault();
-    setLoading(true);
     try {
-      await api.post("/auth/login", formData);
-      toast.success("Login sucessful");
+      const success=await login(formData);
 
-      setTimeout(() => {
+      if(success){
+        setTimeout(() => {
         navigate("/dashboard")
       }, 3000);
+      }
+      
     } catch (error) {
       console.log("ERR : ",error.message)
       toast.error(error.message || "Login failed")
-    }finally{
-      setLoading(false);
-      console.log("DaTA  : ", formData)
     }
   }
   
@@ -88,7 +87,7 @@ console.log("data : ",formData)
          onClick={handleSubmit}
         className={`w-full py-3 rounded-lg font-semibold bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 transition-all duration-300 shadow-lg hover:shadow-orange-500/30 text-slate-300`}
         >
-          {loading?"Login...":"Login"}
+          {loading?"Logging in...":"Login"}
         </button>
 
         <p className={`text-center text-sm mt-6 ${theme==="dark"?"text-black":"text-gray-400"}`}>
