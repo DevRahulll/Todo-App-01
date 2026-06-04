@@ -7,15 +7,16 @@ export const useAuthStore=create((set)=>({
     loading:false,
 
     login:async(data)=>{
-        set((state)=>({loading:state.loading=true}));
+        set({loading:true});
         try {
             const response=await api.post("/auth/login",data);
             set({user:response.data.data})
             toast.success("Login sucessful");
+            set({loading:false})
             return true;
         } catch (error) {
             console.log("ERR : ", error.message)
-            toast.error(error.message||"Login failed");
+            toast.error(error.response?.data?.message||"Login failed");
             set({loading:false})
             return false;
         }
@@ -41,8 +42,10 @@ export const useAuthStore=create((set)=>({
             const response=await api.get("/auth/me");
 
             set({user:response.data.data})
+            return true;
         } catch (error) {
             set({user:null})
+            return false;
         }
     }
 

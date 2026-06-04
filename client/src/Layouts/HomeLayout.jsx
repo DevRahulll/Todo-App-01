@@ -6,7 +6,7 @@ const HomeLayout = ({children}) => {
   const{theme,toggleTheme}=useThemeStore();
 
   useEffect(()=>{
-    toast.success(theme)
+    toast.success(theme==="dark"?"light":"dark")
   },[theme])
 
   return (
@@ -24,7 +24,7 @@ const HomeLayout = ({children}) => {
           onClick={toggleTheme}
           className={` px-4 py-2 rounded-lg border hover:scale-105 transition ${theme==="dark"?"bg-slate-800 border-white text-white":"bg-white border-black text-black"}`}
         >
-          {theme === "dark" ? "🌞 Light" : "🌙 Dark"}
+          {theme === "dark" ? "🌙 Dark" : "🌞 Light"}
         </button>
         </header>
         {children}

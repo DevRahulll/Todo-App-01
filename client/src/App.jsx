@@ -18,7 +18,7 @@ const{checkAuth}=useAuthStore();
   return (
     <>
     <Toaster 
-      position="top-right"
+      position="bottom-left"
       toastOptions={{duration:3000}}
     />
     <HomeLayout>
@@ -26,9 +26,12 @@ const{checkAuth}=useAuthStore();
         <Route path="/" element={<Home/>}/>
         <Route path="/signup" element={<Signup/>}/>
         <Route path="/signin" element={<Signin/>}/>
+
+        {/* Protected routes */}
         <Route  element={<ProtectedRoute/>}>
         <Route path="/dashboard" element={<Dashboard/>}/>
         </Route>
+        {/* <Route path="/dashboard" element={<Dashboard/>}/> */}
       </Routes>
     </HomeLayout>
     </>
